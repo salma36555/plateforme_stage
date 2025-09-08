@@ -1,0 +1,139 @@
+/* css/styles.css */
+
+/* RESET */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Arial; background: #f6f8fa; color: #222; }
+
+/* HEADER */
+.header { height: 64px; background: #0b5ed7; color: #fff; display:flex; align-items:center; justify-content:space-between; padding: 0 16px; position:relative; z-index: 40; }
+.header__left { display:flex; align-items:center; gap:12px; }
+.brand { font-weight:700; font-size:1.05rem; color:#fff; }
+.brand .dot { color:#06b6d4; margin-left:4px; }
+
+/* Header right area */
+.header__right { display:flex; align-items:center; gap:8px; }
+.header-login { display:flex; align-items:center; gap:8px; color:#fff; }
+.header-login select { padding:6px 8px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:#fff; }
+
+/* BUTTONS */
+.btn { padding:6px 10px; border-radius:6px; border:0; cursor:pointer; font-weight:600; background:#0b5ed7; color:#fff; }
+.btn--ghost { background:transparent; border:1px solid rgba(255,255,255,0.22); color:#fff; }
+
+/* LAYOUT */
+.layout { display:grid; grid-template-columns: 240px 1fr; gap:20px; padding: 20px; align-items:start; }
+
+/* SIDEBAR */
+.sidebar { background: #fff; border-radius:8px; padding:12px; box-shadow: 0 6px 18px rgba(15,23,42,0.04); height: calc(100vh - 128px); overflow:auto; }
+.menu { list-style:none; }
+.menu__item { padding:12px 14px; border-radius:6px; cursor:pointer; color:#111827; margin-bottom:6px; transition: background 0.15s, color 0.15s; user-select:none; }
+.menu__item:hover { background: rgba(11,94,215,0.08); }
+.menu__item.active { background:#0b5ed7; color:#fff; font-weight:700; }
+
+/* MAIN & PANELS */
+.main { min-height: 60vh; }
+.panel { background: #fff; padding: 18px; border-radius:10px; box-shadow: 0 6px 18px rgba(15,23,42,0.04); margin-bottom:20px; }
+.panel__title { color:#0b5ed7; font-size:1.15rem; margin-bottom:8px; }
+
+/* TASKS */
+.task-grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+.task-card { background:#fff; border-radius:8px; border:1px solid #eee; padding:12px; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
+.task-card__head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+.task-card__title { font-weight:700; font-size:1rem; }
+.badge { padding:6px 10px; border-radius:999px; font-weight:700; font-size:0.8rem; color:#fff; }
+.status--todo { background:#d33b3b; }
+.status--inprogress { background:#ffb703; color:#111; }
+.status--done { background:#10b981; }
+
+/* CARD small utility */
+.card { background:#fff; border-radius:8px; border:1px solid #eee; box-shadow:0 4px 12px rgba(15,23,42,0.03); }
+
+/* LOGIN screen */
+.login-wrap { display:flex; justify-content:center; align-items:center; height: calc(100vh - 128px); }
+.login-box { width:360px; background:#fff; padding:20px; border-radius:10px; box-shadow: 0 8px 30px rgba(15,23,42,0.06); }
+.login-box h2 { color:#0b5ed7; margin-bottom:8px; }
+.login-box label { display:block; margin-top:8px; font-size:0.9rem; color:#333; }
+.login-box input, .login-box select, .login-box textarea { width:100%; padding:8px 10px; margin-top:6px; border-radius:6px; border:1px solid #e6e9ee; }
+.login-actions { margin-top:12px; display:flex; gap:8px; justify-content:flex-end; }
+
+/* FOOTER */
+.footer { padding:12px 20px; text-align:center; background:transparent; color:#6b7280; }
+
+/* TOAST */
+.app-msg { position:fixed; right:16px; bottom:16px; background:rgba(0,0,0,0.85); color:#fff; padding:8px 12px; border-radius:8px; z-index:9999; }
+
+/* Accessibility / ensure clickable */
+.menu__item, .task-card button, .header-login select, .btn { pointer-events: auto; z-index: 2; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; padding:12px; }
+  .sidebar { height: auto; order: 2; }
+  .main { order: 1; }
+  .header-login select { width: 160px; }
+}
+
+/* === PAGE AUTHENTIFICATION === */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  margin-top: 80px;
+}
+
+.auth-box {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  width: 320px;
+}
+
+.auth-box h2 {
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+  color: #333;
+}
+
+.auth-box label {
+  display: block;
+  margin: 8px 0 4px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.auth-box input,
+.auth-box select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.auth-box button {
+  width: 100%;
+  margin-top: 10px;
+}
+/* Form rows: label left, field right */
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.form-row label {
+  width: 170px;         /* ajuster selon largeur désirée */
+  font-weight: 600;
+  color: #111827;
+}
+.form-row input,
+.form-row textarea,
+.form-row select {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #e6e9ee;
+  border-radius: 6px;
+  background: #fff;
+}
+.form-row textarea { resize: vertical; min-height: 60px; }
